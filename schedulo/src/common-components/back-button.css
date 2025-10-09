@@ -1,0 +1,29 @@
+.back-button {
+  font-size: 24px;
+  color: #fff;
+  cursor: pointer;
+}
+
+@media (max-width: 425px) {
+  .back-button { font-size: 20px; }
+}
+
+@media (min-width: 426px) and (max-width: 768px) {
+  .back-button { font-size: 22px; }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .back-button { font-size: 24px; }
+}
+
+@media (min-width: 1025px) and (max-width: 1440px) {
+  .back-button { font-size: 24px; }
+}
+
+@media (min-width: 1441px) and (max-width: 1750px) {
+  .back-button { font-size: 26px; }
+}
+
+@media (min-width: 1751px) {
+  .back-button { font-size: 28px; }
+}

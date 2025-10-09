@@ -1,0 +1,267 @@
+.share-form-container {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background-color: #121212; /* Dark theme */
+}
+
+.form-container {
+  width: 100%;
+  max-width: 700px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.share-header {
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+  color: #ffffff;
+  text-align: center;
+  text-shadow: 0 0 5px rgba(0, 255, 255, 0.5);
+  background: linear-gradient(135deg, #00ffcc, #00ccff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transition: transform 0.3s ease, text-shadow 0.3s ease;
+}
+
+.share-header:hover {
+  transform: scale(1.05);
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.7);
+}
+
+.email-section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+  width: 100%;
+  max-width: 500px;
+  justify-content: center;
+}
+
+/* Enhanced input field styling with proper AntD overrides */
+.input-field.ant-input-affix-wrapper {
+  flex-grow: 1;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(0, 212, 255, 0.2) !important;
+  border-radius: 10px !important;
+  padding: 4px 12px !important;
+  box-shadow: 
+    0 4px 20px rgba(0, 212, 255, 0.1),
+    0 2px 10px rgba(0, 212, 255, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+  backdrop-filter: blur(8px) saturate(120%);
+  -webkit-backdrop-filter: blur(8px) saturate(120%);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  height: 40px !important;
+  max-width: 500px;
+  width: 100%;
+}
+
+.input-field .ant-input {
+  background: transparent !important;
+  color: #ffffff !important;
+  border: none !important;
+  padding: 6px 8px !important;
+  font-size: 1rem;
+  height: auto !important;
+}
+
+/* Glossy icon styling */
+.input-field .ant-input-prefix .anticon {
+  color: #00d4ff !important;
+  text-shadow: 0 0 8px rgba(0, 212, 255, 0.4);
+  transition: all 0.3s ease;
+}
+
+/* Enhanced placeholder styling */
+.input-field .ant-input::placeholder {
+  color: #9aa0a6 !important;
+  opacity: 1 !important;
+  font-weight: 400;
+}
+
+/* Hover and focus effects */
+.input-field.ant-input-affix-wrapper:hover {
+  border: 1px solid rgba(0, 212, 255, 0.4) !important;
+  box-shadow: 
+    0 6px 25px rgba(0, 212, 255, 0.15),
+    0 3px 15px rgba(0, 212, 255, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  transform: translateY(-1px);
+}
+
+.input-field.ant-input-affix-wrapper:focus,
+.input-field.ant-input-affix-wrapper:focus-within {
+  border: 1px solid rgba(0, 212, 255, 0.6) !important;
+  box-shadow: 
+    0 8px 30px rgba(0, 212, 255, 0.2),
+    0 4px 20px rgba(0, 212, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+  transform: translateY(-2px);
+}
+
+.input-field.ant-input-affix-wrapper:hover .ant-input-prefix .anticon,
+.input-field.ant-input-affix-wrapper:focus .ant-input-prefix .anticon {
+  color: #6afff0 !important;
+  text-shadow: 0 0 12px rgba(106, 255, 240, 0.6);
+  transform: scale(1.1);
+}
+
+/* Shimmer effect for inputs */
+.input-field.ant-input-affix-wrapper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transition: left 0.6s ease;
+  pointer-events: none;
+}
+
+.input-field.ant-input-affix-wrapper:hover::before {
+  left: 100%;
+}
+
+/* Share icon styling */
+.share-icon {
+  color: #00d4ff;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  background: rgba(0, 212, 255, 0.1);
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  transition: all 0.3s ease;
+  text-shadow: 0 0 8px rgba(0, 212, 255, 0.4);
+}
+
+.share-icon:hover {
+  color: #6afff0;
+  background: rgba(0, 212, 255, 0.15);
+  border: 1px solid rgba(0, 212, 255, 0.4);
+  box-shadow: 
+    0 4px 20px rgba(0, 212, 255, 0.15),
+    0 2px 10px rgba(0, 212, 255, 0.1);
+  transform: scale(1.1) translateY(-1px);
+  text-shadow: 0 0 12px rgba(106, 255, 240, 0.6);
+}
+
+/* Search input (standalone) */
+.input-field.ant-input-affix-wrapper:not(.email-section .input-field) {
+  width: 100%;
+  max-width: 500px;
+  margin-bottom: 20px;
+}
+
+.empty-space {
+  width: 100%;
+  text-align: center;
+  color: #ffffff;
+  padding: 20px;
+  flex-grow: 1;
+}
+
+.event-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.event-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px;
+  margin-bottom: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  color: #ffffff;
+}
+
+.event-photo {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  margin-right: 10px;
+}
+
+.event-details {
+  flex-grow: 1;
+  color: #ffffff;
+}
+
+.set-reminder-button {
+  padding: 5px 10px;
+  font-size: 0.9rem;
+  background: linear-gradient(135deg, #00ffcc, #00ccff);
+  border: none;
+  border-radius: 15px;
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 255, 255, 0.6);
+  transition: all 0.3s ease;
+}
+
+.set-reminder-button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 15px rgba(0, 255, 255, 0.8);
+}
+
+.back-button {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  color: #ffffff;
+}
+
+@media (max-width: 425px) {
+  .form-container { max-width: 300px; padding: 10px; }
+  .share-header { font-size: 1.2rem; }
+  .email-section { flex-direction: column; gap: 10px; align-items: stretch; }
+  .input-field.ant-input-affix-wrapper { width: 100% !important; }
+  .share-icon { align-self: center; width: fit-content; }
+  .event-item { flex-direction: column; text-align: center; }
+  .event-photo { margin-bottom: 10px; }
+  .back-button { top: 10px; left: 10px; }
+}
+
+@media (min-width: 426px) and (max-width: 768px) {
+  .form-container { max-width: 400px; }
+  .share-header { font-size: 1.3rem; }
+  .back-button { top: 15px; left: 15px; }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .form-container { max-width: 500px; }
+  .share-header { font-size: 1.4rem; }
+  .back-button { top: 20px; left: 20px; }
+}
+
+@media (min-width: 1025px) and (max-width: 1440px) {
+  .form-container { max-width: 550px; }
+  .share-header { font-size: 1.45rem; }
+}
+
+@media (min-width: 1441px) and (max-width: 1750px) {
+  .form-container { max-width: 600px; }
+  .share-header { font-size: 1.5rem; }
+}
+
+@media (min-width: 1751px) {
+  .form-container { max-width: 700px; }
+  .share-header { font-size: 1.6rem; }
+}
