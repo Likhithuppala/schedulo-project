@@ -1,0 +1,175 @@
+.signup-container {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background-color: #121212; /* Dark theme */
+}
+
+.background-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+
+.form-container {
+  width: 100%;
+  max-width: 400px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.form-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.signup-header {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #fff;
+  background: linear-gradient(135deg, #00ffcc, #00ccff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.7);
+  transition: transform 0.3s ease, text-shadow 0.3s ease;
+}
+
+.signup-header:hover {
+  transform: scale(1.05);
+  text-shadow: 0 0 15px rgba(0, 255, 255, 0.9);
+}
+
+.input-field,
+.input-field.ant-input,
+.input-field.ant-input-password {
+  margin-bottom: 10px;
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.2) !important; /* Force dark input background */
+  color: #ffffff !important; /* Force white text */
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 5px;
+  padding: 8px;
+  transition: transform 0.1s ease;
+}
+
+.input-field:hover,
+.input-field.ant-input:hover,
+.input-field.ant-input-password:hover {
+  animation: vibrate 0.3s;
+}
+
+.input-field:focus,
+.input-field.ant-input:focus,
+.input-field.ant-input-password:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.4); /* Subtle focus indicator */
+  box-shadow: 0 0 5px rgba(255, 255, 255, 0.2);
+  background-color: rgba(255, 255, 255, 0.2) !important; /* Prevent background change */
+  color: #ffffff !important; /* Prevent text color change */
+}
+
+.input-field.ant-input:focus-within,
+.input-field.ant-input-password:focus-within {
+  background-color: rgba(255, 255, 255, 0.2) !important; /* Additional override */
+  color: #ffffff !important;
+}
+
+@keyframes vibrate {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(2px, -2px); }
+  60% { transform: translate(-2px, 2px); }
+  80% { transform: translate(2px, -2px); }
+  100% { transform: translate(0); }
+}
+
+.signup-button {
+  width: fit-content;
+  padding: 10px 20px;
+  font-size: 1.1rem;
+  background: linear-gradient(135deg, #00ffcc, #00ccff);
+  border: none;
+  border-radius: 25px;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 255, 255, 0.6);
+  transition: all 0.3s ease;
+}
+
+.signup-button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(0, 255, 255, 0.8);
+}
+
+.link-message {
+  text-align: center;
+  color: #b0b0b0;
+  margin-top: 10px;
+}
+
+.gradient-link {
+  color: #00ffff;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.gradient-link:hover {
+  color: #00cccc;
+}
+
+.back-button {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  color: #fff;
+}
+
+@media (max-width: 425px) {
+  .form-container { max-width: 300px; padding: 10px; }
+  .signup-header { font-size: 1.5rem; }
+  .input-field { font-size: 0.9rem; }
+  .signup-button { font-size: 0.9rem; padding: 8px 16px; }
+  .back-button { top: 10px; left: 10px; }
+}
+
+@media (min-width: 426px) and (max-width: 768px) {
+  .form-container { max-width: 350px; }
+  .signup-header { font-size: 1.7rem; }
+  .input-field { font-size: 1rem; }
+  .signup-button { font-size: 1rem; }
+  .back-button { top: 15px; left: 15px; }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .form-container { max-width: 400px; }
+  .signup-header { font-size: 1.8rem; }
+  .back-button { top: 20px; left: 20px; }
+}
+
+@media (min-width: 1025px) and (max-width: 1440px) {
+  .form-container { max-width: 400px; }
+}
+
+@media (min-width: 1441px) and (max-width: 1750px) {
+  .form-container { max-width: 400px; }
+}
+
+@media (min-width: 1751px) {
+  .form-container { max-width: 450px; }
+  .signup-header { font-size: 2.2rem; }
+}

@@ -1,0 +1,357 @@
+:root {
+  --bg: #0b0f12;
+  --panel: rgba(255,255,255,0.03);
+  --accent: #00d4ff;
+  --muted: #9aa0a6;
+}
+
+/* page */
+.dashboard-container {
+  background: var(--bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: #ffffff;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* top-left back button (fixed) */
+.top-left {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 300;
+}
+
+/* hamburger button fixed top-right */
+.hamburger-btn {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 300;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 22px;
+  padding: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+}
+
+/* dropdown panel sits immediately below the hamburger */
+.dropdown-panel {
+  position: fixed;
+  top: 50px; /* Position it below the hamburger button (14px + button height + small gap) */
+  right: 14px; /* Aligns with the hamburger's right edge */
+  z-index: 290;
+  min-width: 220px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015));
+  border-radius: 12px;
+  padding: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6), 0 6px 24px rgba(0, 212, 255, 0.06);
+  backdrop-filter: blur(8px) saturate(120%);
+  -webkit-backdrop-filter: blur(8px) saturate(120%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: menuIn .22s cubic-bezier(.2,.9,.2,1);
+}
+
+/* Updated animation to remove the translateX transformation */
+@keyframes menuIn {
+  from { transform: translateY(-8px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+/* dropdown items */
+.dropdown-item {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 12px;
+  background: transparent;
+  color: #e6faff;
+  border-radius: 8px;
+  text-align: left;
+  cursor: pointer;
+  border: 1px solid transparent;
+  font-size: 0.98rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.dropdown-item .dropdown-icon {
+  font-size: 16px;
+  color: var(--accent);
+  transition: transform 0.3s ease;
+}
+
+/* Enhanced hover effects with glossy appearance */
+.dropdown-item:hover {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.12), rgba(106, 255, 240, 0.08));
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  box-shadow: 
+    0 4px 20px rgba(0, 212, 255, 0.15),
+    0 2px 10px rgba(0, 212, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transform: translateY(-1px);
+}
+
+.dropdown-item:hover .dropdown-icon {
+  transform: scale(1.1);
+  color: #6afff0;
+}
+
+/* Active/pressed state */
+.dropdown-item:active {
+  transform: translateY(0);
+  box-shadow: 
+    0 2px 10px rgba(0, 212, 255, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Glossy shimmer effect on hover */
+.dropdown-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transition: left 0.6s ease;
+}
+
+.dropdown-item:hover::before {
+  left: 100%;
+}
+
+/* Enhanced danger item (logout) styling */
+.dropdown-item.danger {
+  color: #ffb3b3;
+}
+
+.dropdown-item.danger:hover {
+  background: linear-gradient(135deg, rgba(255, 99, 99, 0.12), rgba(255, 179, 179, 0.08));
+  border: 1px solid rgba(255, 99, 99, 0.3);
+  box-shadow: 
+    0 4px 20px rgba(255, 99, 99, 0.15),
+    0 2px 10px rgba(255, 99, 99, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.dropdown-item.danger:hover .dropdown-icon {
+  color: #ff9999;
+}
+
+/* Enhanced header (top-center) with interactive effects */
+.dashboard-header {
+  margin-top: 18px; /* sits below top bar */
+  z-index: 10;
+  text-align: center;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  padding: 20px 0;
+}
+
+.dashboard-header h1 {
+  font-size: 2.6rem;
+  line-height: 1;
+  margin: 6px 0 0 0;
+  font-weight: 700;
+  background-image: linear-gradient(90deg,#6afff0 0%, #00d4ff 30%, #a18bff 60%, #ff8ad6 90%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 6px 28px rgba(0,212,255,0.03);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  filter: drop-shadow(0 0 20px rgba(0, 212, 255, 0.1));
+}
+
+.dashboard-header:hover {
+  transform: scale(1.05) translateY(-2px);
+}
+
+.dashboard-header:hover h1 {
+  background-position: 100% 0;
+  filter: drop-shadow(0 0 30px rgba(0, 212, 255, 0.3));
+  text-shadow: 0 8px 35px rgba(0,212,255,0.15);
+}
+
+/* Shimmer effect for header */
+.dashboard-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(106, 255, 240, 0.1), transparent);
+  transition: left 0.8s ease;
+  pointer-events: none;
+}
+
+.dashboard-header:hover::before {
+  left: 100%;
+}
+
+/* center area holds search + button + empty state (vertically centered) */
+.center-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center; /* vertically center content */
+  gap: 18px;
+  padding: 20px;
+}
+
+/* Enhanced AntD search input with glossy effects */
+.search-input.ant-input-affix-wrapper {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(0, 212, 255, 0.2) !important;
+  border-radius: 12px !important;
+  padding: 4px 15px !important;
+  box-shadow: 
+    0 4px 20px rgba(0, 212, 255, 0.1),
+    0 2px 10px rgba(0, 212, 255, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+  backdrop-filter: blur(10px) saturate(130%);
+  -webkit-backdrop-filter: blur(10px) saturate(130%);
+  max-width: 720px;
+  width: 100%;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  height: 40px !important;
+}
+
+/* inner real <input> element styling */
+.search-input .ant-input {
+  background: transparent !important;
+  color: #ffffff !important; /* typed text color */
+  border: none !important;
+  padding: 6px 8px !important;
+  font-size: 1rem;
+  height: auto !important;
+}
+
+/* Enhanced placeholder styling */
+.search-input .ant-input::placeholder {
+  color: #9aa0a6 !important;
+  opacity: 1 !important;
+  font-weight: 400;
+}
+
+/* Glossy search icon styling */
+.search-input .ant-input-prefix .anticon {
+  color: #00d4ff !important;
+  font-size: 16px;
+  text-shadow: 0 0 8px rgba(0, 212, 255, 0.4);
+  transition: all 0.3s ease;
+}
+
+/* Enhanced hover and focus effects for search */
+.search-input.ant-input-affix-wrapper:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(0, 212, 255, 0.4) !important;
+  box-shadow: 
+    0 6px 25px rgba(0, 212, 255, 0.15),
+    0 3px 15px rgba(0, 212, 255, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  transform: translateY(-1px);
+}
+
+.search-input.ant-input-affix-wrapper:focus,
+.search-input.ant-input-affix-wrapper:focus-within {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(0, 212, 255, 0.6) !important;
+  box-shadow: 
+    0 8px 30px rgba(0, 212, 255, 0.2),
+    0 4px 20px rgba(0, 212, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+  transform: translateY(-2px);
+}
+
+.search-input.ant-input-affix-wrapper:hover .ant-input-prefix .anticon,
+.search-input.ant-input-affix-wrapper:focus .ant-input-prefix .anticon {
+  color: #6afff0 !important;
+  text-shadow: 0 0 12px rgba(106, 255, 240, 0.6);
+  transform: scale(1.1);
+}
+
+/* Shimmer effect for search input */
+.search-input.ant-input-affix-wrapper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transition: left 0.6s ease;
+  pointer-events: none;
+}
+
+.search-input.ant-input-affix-wrapper:hover::before {
+  left: 100%;
+}
+
+/* create event button uses your GlossyButton styles */
+.glossy-button {
+  min-width: 160px;
+  padding: 10px 18px;
+}
+
+/* empty state */
+.no-events {
+  color: #cbd6d9;
+  font-size: 1.05rem;
+  margin-top: 6px;
+}
+
+/* list styling if events exist */
+.event-list {
+  width: 100%;
+  max-width: 900px;
+  margin-top: 12px;
+}
+
+.event-item {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+  background: rgba(255,255,255,0.02);
+  border-radius: 10px;
+  color: #e8fbff;
+}
+
+.event-photo {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* responsive tweaks */
+@media (max-width: 768px) {
+  .dashboard-header h1 { font-size: 2.1rem; }
+  .dropdown-panel { min-width: 180px; }
+  .search-input.ant-input-affix-wrapper { max-width: 360px; }
+}
+
+@media (max-width: 420px) {
+  .dashboard-header h1 { font-size: 1.9rem; }
+  .search-input.ant-input-affix-wrapper { max-width: 320px; }
+}
